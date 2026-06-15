@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captura de Alma | Fotografía Artística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="selection:bg-purple-500/30">
+
+    <!-- Capa de ruido visual -->
+    <div class="noise-overlay"></div>
+
+    <nav class="fixed top-0 w-full z-40 px-6 py-8 flex justify-between items-center mix-blend-difference">
+        <div class="text-xl font-serif font-bold tracking-tighter uppercase italic">Reflejo.</div>
+        <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase">
+            <a href="#portfolio" class="hover:text-purple-400 transition">Trabajos</a>
+            <a href="#about" class="hover:text-purple-400 transition">Visi&oacute;n</a>
+            <a href="#services" class="hover:text-purple-400 transition">Sesiones</a>
+            <a href="#contact" class="hover:text-purple-400 transition">Contacto</a>
+        </div>
+        <button class="md:hidden" id="menu-btn"><i data-lucide="menu"></i></button>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden gradient-mesh px-6">
+        <!-- Imagen de fondo cinematográfica abstracta -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&q=80&w=2000" 
+                 alt="Background" 
+                 class="w-full h-full object-cover opacity-30 scale-105 animate-pulse-slow"
+                 style="filter: grayscale(100%) contrast(120%);">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl">
+            <span class="inline-block mb-4 text-purple-400 tracking-[0.3em] uppercase text-xs font-semibold reveal">Basado en Madrid — Disponible Globalmente</span>
+            <h1 class="text-5xl md:text-8xl font-serif mb-8 leading-tight reveal" style="transition-delay: 200ms;">
+                Capturar lo que <br> <span class="italic text-purple-200">se siente</span>, no solo lo que se ve.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light reveal" style="transition-delay: 400ms;">
+                Fotógrafo especializado en retratos íntimos, gastronomía sensorial y contenido visual para marcas que buscan alma sobre perfección.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay: 600ms;">
+                <a href="#portfolio" class="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-purple-400 hover:text-white transition-all duration-300">Explorar Portafolio</a>
+                <a href="#contact" class="px-8 py-4 border border-white/20 backdrop-blur-sm rounded-full hover:bg-white/10 transition-all">Reservar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="portfolio" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="mb-20">
+            <h2 class="text-4xl font-serif mb-4">Portafolio Seleccionado</h2>
+            <div class="h-1 w-20 bg-purple-500"></div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-container">
+            <!-- Las cards se generan con JS o se definen aquí -->
+            <!-- Ejemplo de Card 1: Gastronomía -->
+            <div class="glass-card rounded-3xl overflow-hidden cursor-pointer group card-wide" onclick="openModal('gastronomia')">
+                <div class="h-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1000" alt="Gastronomía" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <span class="text-xs uppercase tracking-widest text-purple-400 mb-2">01 / Categoría</span>
+                        <h3 class="text-2xl font-serif">Gastronomía</h3>
+                        <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Arte culinario y texturas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Retratos -->
+            <div class="glass-card rounded-3xl overflow-hidden cursor-pointer group card-tall" onclick="openModal('retratos')">
+                <div class="h-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Retratos" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <span class="text-xs uppercase tracking-widest text-purple-400 mb-2">02 / Categoría</span>
+                        <h3 class="text-2xl font-serif">Retratos</h3>
+                        <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">La mirada y la esencia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Urbano -->
+            <div class="glass-card rounded-3xl overflow-hidden cursor-pointer group" onclick="openModal('urbano')">
+                <div class="h-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80&w=800" alt="Urbano" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-xl font-serif">Urbano</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Bodas -->
+            <div class="glass-card rounded-3xl overflow-hidden cursor-pointer group" onclick="openModal('bodas')">
+                <div class="h-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800" alt="Bodas" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-xl font-serif">Bodas</h3>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Card 5: Lifestyle -->
+             <div class="glass-card rounded-3xl overflow-hidden cursor-pointer group card-wide" onclick="openModal('lifestyle')">
+                <div class="h-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000" alt="Lifestyle" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-serif">Lifestyle</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 bg-black relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-purple-500 to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-6xl font-serif italic leading-tight reveal">
+                “No se trata solo de tomar fotos, sino de <span class="text-purple-400">guardar lo que se siente</span> en ese instante preciso.”
+            </h2>
+            <p class="mt-8 text-gray-500 tracking-[0.5em] uppercase text-xs reveal" style="transition-delay: 200ms;">— Mi Manifiesto</p>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+        <div class="relative reveal">
+            <div class="aspect-[4/5] rounded-3xl overflow-hidden grayscale hover:grayscale-0 transition duration-1000">
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=800" alt="Fotógrafo" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-purple-600/20 blur-3xl -z-10"></div>
+        </div>
+        <div class="reveal" style="transition-delay: 200ms;">
+            <span class="text-purple-400 font-semibold uppercase tracking-widest text-xs">Hola, soy Álex.</span>
+            <h2 class="text-4xl md:text-6xl font-serif mt-4 mb-8">Buscando la luz en lo ordinario.</h2>
+            <div class="space-y-6 text-gray-400 leading-relaxed font-light">
+                <p>Empecé con una vieja cámara analógica a los 16 años, buscando entender por qué ciertas sombras me hacían sentir calma. Hoy, esa curiosidad se ha convertido en mi profesión.</p>
+                <p>Mi enfoque es minimalista: prefiero la luz natural, los momentos que ocurren entre posado y posado, y la honestidad de una mirada sin filtros. No busco la foto perfecta, busco la foto real.</p>
+            </div>
+            <div class="mt-12 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-white font-bold text-2xl">5+</h4>
+                    <p class="text-sm text-gray-500">Años de experiencia</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-2xl">200+</h4>
+                    <p class="text-sm text-gray-500">Proyectos realizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-[#0d0d0d] px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-serif mb-16 text-center">Colaboremos</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-10 rounded-3xl text-center group">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-500 transition-colors">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4">Sesiones Personales</h3>
+                    <p class="text-gray-400 text-sm">Retratos que cuentan tu historia, ideales para portfolios, perfiles o marcas personales.</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl text-center group">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-500 transition-colors">
+                        <i data-lucide="camera"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4">Eventos y Marcas</h3>
+                    <p class="text-gray-400 text-sm">Cobertura cinematográfica de eventos corporativos, bodas íntimas y lanzamientos.</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl text-center group">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-500 transition-colors">
+                        <i data-lucide="palette"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4">Editorial Artístico</h3>
+                    <p class="text-gray-400 text-sm">Conceptos visuales únicos para revistas, catálogos de moda y proyectos creativos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <h2 class="text-3xl font-serif mb-4">¿Tienes una idea?</h2>
+                <p class="text-gray-400">Hablemos y hagámosla tangible.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#" class="p-4 bg-white/5 rounded-full hover:bg-white hover:text-black transition flex items-center gap-3">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                    <span class="text-sm font-semibold">Instagram</span>
+                </a>
+                <a href="#" class="p-4 bg-white/5 rounded-full hover:bg-[#25D366] hover:text-white transition flex items-center gap-3">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span class="text-sm font-semibold">WhatsApp</span>
+                </a>
+                <a href="mailto:hola@reflejo.com" class="p-4 bg-white/5 rounded-full hover:bg-purple-500 hover:text-white transition flex items-center gap-3">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <span class="text-sm font-semibold">Email</span>
+                </a>
+            </div>
+        </div>
+        <div class="mt-20 text-center text-xs text-gray-600 tracking-widest uppercase">
+            © 2024 Álex Reflejo — Fotografía con alma
+        </div>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 md:p-10 opacity-0 transition-opacity duration-300">
+        <div id="modal-content" class="bg-[#111] w-full max-w-5xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col md:flex-row relative glass-card shadow-2xl scale-95 transition-transform duration-300">
+            <!-- Botón Cerrar -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-[110] bg-black/50 p-2 rounded-full hover:bg-white hover:text-black transition">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <!-- Imagen Principal / Galería del Modal -->
+            <div class="w-full md:w-3/5 h-64 md:h-auto overflow-hidden bg-black">
+                <img id="modal-img" src="" alt="Portfolio" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Información del Modal -->
+            <div class="w-full md:w-2/5 p-8 md:p-12 overflow-y-auto custom-scrollbar flex flex-col">
+                <span id="modal-category" class="text-purple-400 text-xs uppercase tracking-widest mb-2 font-bold"></span>
+                <h3 id="modal-title" class="text-3xl font-serif mb-6"></h3>
+                <p id="modal-desc" class="text-gray-400 font-light leading-relaxed mb-8"></p>
+                
+                <div class="mt-auto">
+                    <h4 class="text-sm uppercase tracking-widest text-white mb-4">Mini Galería</h4>
+                    <div class="grid grid-cols-3 gap-2" id="modal-gallery">
+                        <!-- Miniaturas se cargan aquí -->
+                    </div>
+                </div>
+                
+                <button onclick="closeModal()" class="mt-10 w-full py-4 border border-white/10 rounded-xl hover:bg-white hover:text-black transition font-semibold">Cerrar Detalle</button>
+            </div>
+        </div>
+    </div>
+     <script src="js/main.js"></script>
+</body>
+</html>
